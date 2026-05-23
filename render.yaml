@@ -1,0 +1,38 @@
+services:
+  # ── Backend: FastAPI ────────────────────────────────────────────────────────
+  - type: web
+    name: resume-rag-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # Set this in the Render dashboard
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: DATABASE_URL
+        value: sqlite:///./data/resume_rag.db
+      - key: FAISS_INDEX_PATH
+        value: ./data/faiss_index
+      - key: UPLOAD_DIR
+        value: ./data/uploads
+
+  # ── Frontend: Streamlit ─────────────────────────────────────────────────────
+  - type: web
+    name: resume-rag-ui
+    runtime: python
+    plan: free
+    buildCommand: pip install streamlit requests python-dotenv
+    startCommand: >
+      streamlit run frontend/app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+      --browser.gatherUsageStats false
+    envVars:
+      - key: API_BASE_URL
+        sync: false   # After deploying backend, set this to:
+                      # https://resume-rag-api.onrender.com/api

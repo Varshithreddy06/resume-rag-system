@@ -1,0 +1,12 @@
+[build]
+builder = "nixpacks"
+
+# This file configures the BACKEND service.
+# For the frontend, create a second Railway service in the same project
+# with startCommand = "streamlit run frontend/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true"
+
+[deploy]
+startCommand = "uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "on_failure"

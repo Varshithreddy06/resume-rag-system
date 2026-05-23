@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "resume-rag": {
+      "command": "python",
+      "args": ["-m", "backend.app.mcp.server"],
+      "cwd": "C:/Users/varsh/resume-rag-system",
+      "env": {
+        "OPENAI_API_KEY": "YOUR_OPENAI_API_KEY_HERE",
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/resume_rag"
+      }
+    }
+  }
+}
